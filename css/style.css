@@ -105,6 +105,80 @@ body {
   background: #d4621f;
 }
 
+/* Featured destinations */
+.featured {
+  padding: 40px 5vw;
+  background: #fff;
+}
+
+.featured h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: var(--navy);
+}
+
+.featured .sub {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-img {
+  height: 160px;
+  background: linear-gradient(135deg, #f4a261, #e76f51);
+}
+
+.card-img.green {
+  background: linear-gradient(135deg, #52b788, #2d6a4f);
+}
+.card-img.blue {
+  background: linear-gradient(135deg, #4cc9f0, #3a0ca3);
+}
+.card-img.gold {
+  background: linear-gradient(135deg, #ffd166, #ef476f);
+}
+
+.card-body {
+  padding: 14px 16px 18px;
+}
+
+.tag {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 4px 0 6px;
+  font-size: 18px;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* Footer */
 .site-footer {
   background: var(--navy);
@@ -113,9 +187,7 @@ body {
   font-size: 14px;
 }
 
-/* Responsive layout */
-
-/* Tablet and below */
+/* Responsive */
 @media (max-width: 1024px) {
   .hero {
     min-height: 280px;
@@ -126,37 +198,33 @@ body {
   }
 }
 
-/* Mobile */
 @media (max-width: 640px) {
   .site-header {
     flex-direction: column;
     align-items: flex-start;
     padding: 12px 5vw;
   }
-
   .site-header nav {
     gap: 12px;
     width: 100%;
   }
-
   .site-header nav a {
     font-size: 14px;
   }
-
   .hero {
     min-height: 240px;
     padding: 32px 5vw;
   }
-
   .hero p {
     font-size: 16px;
   }
-
   .btn {
     width: 100%;
     text-align: center;
   }
-
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
   .site-footer {
     font-size: 13px;
   }
