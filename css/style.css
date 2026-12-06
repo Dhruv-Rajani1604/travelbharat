@@ -105,23 +105,27 @@ body {
   background: #d4621f;
 }
 
-/* Featured destinations */
-.featured {
+/* Sections */
+.section {
   padding: 40px 5vw;
+}
+
+.section.white {
   background: #fff;
 }
 
-.featured h2 {
+.section h2 {
   margin: 0 0 6px;
   font-size: 26px;
   color: var(--navy);
 }
 
-.featured .sub {
+.section .sub {
   color: var(--muted);
   margin: 0 0 22px;
 }
 
+/* Cards */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
