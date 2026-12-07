@@ -183,6 +183,33 @@ body {
   line-height: 1.5;
 }
 
+/* State tiles */
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.state {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.state:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
 /* Footer */
 .site-footer {
   background: var(--navy);
@@ -228,6 +255,9 @@ body {
   }
   .card-grid {
     grid-template-columns: 1fr;
+  }
+  .state-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .site-footer {
     font-size: 13px;
