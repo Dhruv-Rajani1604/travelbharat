@@ -20,6 +20,30 @@ A centralised tourism information platform that gives state-wise and city-wise d
 - Node.js with Express.js (later phase)
 - MongoDB or PostgreSQL (later phase)
 
-## Status
+## Current Progress
 
-Day 1 of 30: project setup and documentation.
+- Day 1: Project scope and README
+- Day 2: Home hero section and theme variables
+- Day 3: Responsive layout
+- Day 4: Featured destination cards
+- Day 5: Travel plans section
+- Day 6: State tiles (Rajasthan, Kerala, Himachal Pradesh, Gujarat, Goa, Meghalaya, Delhi)
+- Day 7: Week 1 review, responsive fixes
+
+## Running the Project
+
+Open `index.html` in a browser. No build step is needed for the static version.
+
+## Folder Structure
+
+```
+travelbharat/
+├── index.html
+├── README.md
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+└── data/
+    └── places.json
+```
