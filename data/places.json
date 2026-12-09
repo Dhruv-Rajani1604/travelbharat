@@ -1,1 +1,60 @@
-[]
+{
+  "places": [
+    {
+      "id": "red-fort",
+      "name": "Red Fort",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Heritage",
+      "description": "A Mughal-era fort that served as the residence of emperors for almost 200 years.",
+      "bestTimeToVisit": "October to March",
+      "entryFee": "Ticket required, closed on Mondays",
+      "timings": "9:30 AM to 4:30 PM",
+      "mapLink": "https://maps.google.com/?q=Red+Fort+Delhi",
+      "images": [],
+      "nearbyAttractions": ["Jama Masjid", "Chandni Chowk"]
+    },
+    {
+      "id": "dal-lake",
+      "name": "Dal Lake",
+      "state": "Jammu and Kashmir",
+      "city": "Srinagar",
+      "category": "Nature",
+      "description": "A freshwater lake known for its houseboats, shikara rides, and views of the surrounding mountains.",
+      "bestTimeToVisit": "April to June",
+      "entryFee": "Free to view; shikara rides are paid",
+      "timings": "Open all day",
+      "mapLink": "https://maps.google.com/?q=Dal+Lake+Srinagar",
+      "images": [],
+      "nearbyAttractions": ["Shalimar Bagh", "Nishat Bagh"]
+    },
+    {
+      "id": "rohtang-pass",
+      "name": "Rohtang Pass",
+      "state": "Himachal Pradesh",
+      "city": "Manali",
+      "category": "Adventure",
+      "description": "A high mountain pass on the road to Lahaul and Ladakh, known for snow and mountain views.",
+      "bestTimeToVisit": "June to September",
+      "entryFee": "Permit required from the district office",
+      "timings": "Opens in the morning, weather dependent",
+      "mapLink": "https://maps.google.com/?q=Rohtang+Pass",
+      "images": [],
+      "nearbyAttractions": ["Solang Valley", "Manali Mall Road"]
+    },
+    {
+      "id": "golden-temple",
+      "name": "Golden Temple",
+      "state": "Punjab",
+      "city": "Amritsar",
+      "category": "Religious",
+      "description": "The holiest Gurdwara of Sikhism, known for its gold-covered sanctum and the community kitchen, which serves free meals.",
+      "bestTimeToVisit": "Open all year; winter is comfortable",
+      "entryFee": "Free",
+      "timings": "Open all day; check on arrival",
+      "mapLink": "https://maps.google.com/?q=Golden+Temple+Amritsar",
+      "images": [],
+      "nearbyAttractions": ["Jallianwala Bagh", "Wagah Border"]
+    }
+  ]
+}
