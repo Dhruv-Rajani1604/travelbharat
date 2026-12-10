@@ -55,6 +55,48 @@
       "mapLink": "https://maps.google.com/?q=Golden+Temple+Amritsar",
       "images": [],
       "nearbyAttractions": ["Jallianwala Bagh", "Wagah Border"]
+    },
+    {
+      "id": "rani-ki-vav",
+      "name": "Rani ki Vav",
+      "state": "Gujarat",
+      "city": "Patan",
+      "category": "Heritage",
+      "description": "A UNESCO World Heritage stepwell built in the 11th century, known for its carved panels and seven levels of steps.",
+      "bestTimeToVisit": "November to February",
+      "entryFee": "Ticket required at the site",
+      "timings": "8 AM to 6 PM",
+      "mapLink": "https://maps.google.com/?q=Rani+ki+Vav+Patan",
+      "images": [],
+      "nearbyAttractions": ["Sahastralinga Talav", "Patan Patola Weavers"]
+    },
+    {
+      "id": "dwarkadhish-temple",
+      "name": "Dwarkadhish Temple",
+      "state": "Gujarat",
+      "city": "Dwarka",
+      "category": "Religious",
+      "description": "A major pilgrimage temple dedicated to Lord Krishna, one of the Char Dham sites, on the coast of Saurashtra.",
+      "bestTimeToVisit": "Open all year",
+      "entryFee": "Free darshan",
+      "timings": "6:30 AM to 1 PM and 5 PM to 9:30 PM",
+      "mapLink": "https://maps.google.com/?q=Dwarkadhish+Temple+Dwarka",
+      "images": [],
+      "nearbyAttractions": ["Beyt Dwarka", "Nageshwar Temple"]
+    },
+    {
+      "id": "gir-national-park",
+      "name": "Gir National Park",
+      "state": "Gujarat",
+      "city": "Sasan Gir",
+      "category": "Wildlife",
+      "description": "The last natural habitat of the Asiatic lion, best seen on guided jeep safaris through forest and grassland.",
+      "bestTimeToVisit": "December to March",
+      "entryFee": "Safari permits, fees vary by zone",
+      "timings": "Safari slots in the morning and afternoon",
+      "mapLink": "https://maps.google.com/?q=Gir+National+Park",
+      "images": [],
+      "nearbyAttractions": ["Somnath Temple", "Junagadh Fort"]
     }
   ]
 }
