@@ -1,3 +1,32 @@
-// TravelBharat - main script
-// Day 1: placeholder. Data loading and rendering are added on Day 13.
-console.log('TravelBharat loaded');
+// TravelBharat – main script
+
+const featuredGrid = document.getElementById('featured-grid');
+const cardColours = ['', 'green', 'blue', 'gold'];
+
+function renderFeatured(places) {
+  featuredGrid.innerHTML = places.map((place, index) => `
+    <article class="card">
+      <div class="card-img ${cardColours[index % cardColours.length]}"></div>
+      <div class="card-body">
+        <div class="tag">${place.category} · ${place.city}</div>
+        <h3>${place.name}</h3>
+        <p>Best time: ${place.bestTimeToVisit}</p>
+      </div>
+    </article>
+  `).join('');
+}
+
+fetch('data/places.json')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Could not load places.json (status ' + response.status + ')');
+    }
+    return response.json();
+  })
+  .then(data => {
+    renderFeatured(data.places.slice(0, 4));
+  })
+  .catch(error => {
+    console.error(error);
+    featuredGrid.innerHTML = '<p>Destinations could not be loaded. Please try again later.</p>';
+  });
