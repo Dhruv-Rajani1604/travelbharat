@@ -1,16 +1,46 @@
-// TravelBharat – state listing page
-// Reads ?state=Gujarat from the URL and shows that state's places.
+// TravelBharat – state listing page with category filter
 
 const stateTitle = document.getElementById("state-title");
 const stateCount = document.getElementById("state-count");
+const filterBar = document.getElementById("filters");
 const stateGrid = document.getElementById("state-grid");
 const cardColours = ["", "green", "blue", "gold"];
 
 const params = new URLSearchParams(window.location.search);
 const stateName = params.get("state");
 
-function renderPlaces(places) {
-  stateGrid.innerHTML = places
+let statePlaces = [];
+let activeCategory = "All";
+
+function renderFilters() {
+  const categories = [
+    "All",
+    ...new Set(statePlaces.map((place) => place.category)),
+  ];
+  filterBar.innerHTML = categories
+    .map(
+      (cat) => `
+    <button class="chip ${cat === activeCategory ? "active" : ""}" data-category="${cat}">${cat}</button>
+  `,
+    )
+    .join("");
+}
+
+function renderPlaces() {
+  const visible =
+    activeCategory === "All"
+      ? statePlaces
+      : statePlaces.filter((place) => place.category === activeCategory);
+
+  stateCount.textContent =
+    visible.length + (visible.length === 1 ? " place" : " places");
+
+  if (visible.length === 0) {
+    stateGrid.innerHTML = "<p>No places in this category yet.</p>";
+    return;
+  }
+
+  stateGrid.innerHTML = visible
     .map(
       (place, index) => `
     <article class="card">
@@ -26,6 +56,16 @@ function renderPlaces(places) {
     .join("");
 }
 
+// Clicking a chip changes the active category
+filterBar.addEventListener("click", (event) => {
+  const chip = event.target.closest(".chip");
+  if (!chip) return;
+
+  activeCategory = chip.dataset.category;
+  renderFilters();
+  renderPlaces();
+});
+
 if (!stateName) {
   stateTitle.textContent = "No state selected";
   stateCount.textContent = "Go back to the home page and choose a state.";
@@ -40,20 +80,21 @@ if (!stateName) {
       return response.json();
     })
     .then((data) => {
-      const places = data.places.filter(
+      statePlaces = data.places.filter(
         (place) => place.state.toLowerCase() === stateName.toLowerCase(),
       );
 
       stateTitle.textContent = "Destinations in " + stateName;
-      stateCount.textContent =
-        places.length + (places.length === 1 ? " place" : " places");
 
-      if (places.length === 0) {
+      if (statePlaces.length === 0) {
+        stateCount.textContent = "";
         stateGrid.innerHTML =
           "<p>No places have been added for this state yet.</p>";
-      } else {
-        renderPlaces(places);
+        return;
       }
+
+      renderFilters();
+      renderPlaces();
     })
     .catch((error) => {
       console.error(error);
