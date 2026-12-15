@@ -1,7 +1,8 @@
-// TravelBharat – state listing page with category filter
+// TravelBharat – state listing page with search and category filter
 
 const stateTitle = document.getElementById("state-title");
 const stateCount = document.getElementById("state-count");
+const searchInput = document.getElementById("search-input");
 const filterBar = document.getElementById("filters");
 const stateGrid = document.getElementById("state-grid");
 const cardColours = ["", "green", "blue", "gold"];
@@ -11,6 +12,21 @@ const stateName = params.get("state");
 
 let statePlaces = [];
 let activeCategory = "All";
+
+// Returns true if the place matches the search text
+function matchesSearch(place, query) {
+  if (!query) return true;
+  const text = [
+    place.name,
+    place.city,
+    place.category,
+    place.state,
+    place.description,
+  ]
+    .join(" ")
+    .toLowerCase();
+  return text.includes(query);
+}
 
 function renderFilters() {
   const categories = [
@@ -27,16 +43,19 @@ function renderFilters() {
 }
 
 function renderPlaces() {
-  const visible =
-    activeCategory === "All"
-      ? statePlaces
-      : statePlaces.filter((place) => place.category === activeCategory);
+  const query = searchInput.value.trim().toLowerCase();
+
+  const visible = statePlaces.filter((place) => {
+    const inCategory =
+      activeCategory === "All" || place.category === activeCategory;
+    return inCategory && matchesSearch(place, query);
+  });
 
   stateCount.textContent =
     visible.length + (visible.length === 1 ? " place" : " places");
 
   if (visible.length === 0) {
-    stateGrid.innerHTML = "<p>No places in this category yet.</p>";
+    stateGrid.innerHTML = "<p>No places match your search.</p>";
     return;
   }
 
@@ -56,6 +75,9 @@ function renderPlaces() {
     .join("");
 }
 
+// Typing in the search box updates the list straight away
+searchInput.addEventListener("input", renderPlaces);
+
 // Clicking a chip changes the active category
 filterBar.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
@@ -69,6 +91,7 @@ filterBar.addEventListener("click", (event) => {
 if (!stateName) {
   stateTitle.textContent = "No state selected";
   stateCount.textContent = "Go back to the home page and choose a state.";
+  searchInput.disabled = true;
 } else {
   fetch("data/places.json")
     .then((response) => {
@@ -88,6 +111,7 @@ if (!stateName) {
 
       if (statePlaces.length === 0) {
         stateCount.textContent = "";
+        searchInput.disabled = true;
         stateGrid.innerHTML =
           "<p>No places have been added for this state yet.</p>";
         return;
