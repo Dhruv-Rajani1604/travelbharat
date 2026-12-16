@@ -346,3 +346,86 @@ body {
   outline: none;
   border-color: var(--saffron);
 }
+
+/* Cards as links */
+a.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Detail page */
+.crumb {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.crumb a {
+  color: var(--saffron);
+  text-decoration: none;
+}
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.detail-main .detail-img {
+  height: 280px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.detail-title {
+  font-size: 34px;
+  color: var(--navy);
+  margin: 6px 0 12px;
+}
+
+.detail-description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.detail-info {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.detail-info dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.detail-info dd {
+  margin: 2px 0 16px;
+  font-weight: 600;
+}
+
+.map-btn {
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .detail-title {
+    font-size: 26px;
+  }
+  .detail-main .detail-img {
+    height: 200px;
+  }
+}

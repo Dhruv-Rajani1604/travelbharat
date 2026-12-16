@@ -62,14 +62,14 @@ function renderPlaces() {
   stateGrid.innerHTML = visible
     .map(
       (place, index) => `
-    <article class="card">
+    <a class="card" href="detail.html?id=${place.id}">
       <div class="card-img ${cardColours[index % cardColours.length]}"></div>
       <div class="card-body">
         <div class="tag">${place.category} · ${place.city}</div>
         <h3>${place.name}</h3>
         <p>Best time: ${place.bestTimeToVisit}</p>
       </div>
-    </article>
+    </a>
   `,
     )
     .join("");
