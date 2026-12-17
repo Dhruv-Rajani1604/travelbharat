@@ -429,3 +429,52 @@ a.card {
     height: 200px;
   }
 }
+
+/* Image gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 140px 140px;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gallery-tile {
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+}
+
+.gallery-main {
+  grid-row: span 2;
+  min-height: 290px;
+}
+
+.gallery-thumb {
+  min-height: 0;
+}
+
+/* Attraction chips that are links */
+a.chip {
+  text-decoration: none;
+  display: inline-block;
+}
+
+a.chip:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery-main {
+    grid-row: auto;
+    min-height: 200px;
+  }
+  .gallery-thumb {
+    height: 100px;
+  }
+}
