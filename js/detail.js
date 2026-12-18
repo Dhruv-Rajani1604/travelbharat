@@ -1,50 +1,68 @@
 // TravelBharat – destination detail page
-// Reads ?id=red-fort from the URL and shows that place.
 
 const layout = document.getElementById("detail-layout");
 const backLink = document.getElementById("back-link");
 
 const params = new URLSearchParams(window.location.search);
-const placeId = params.get("id");
+const placeId = (params.get("id") || "").trim();
 
 const placeholderColours = ["", "green", "blue"];
 
-function renderNotFound(message) {
-  backLink.innerHTML = '<a href="index.html">Back to home</a>';
-  layout.innerHTML = `<div class="detail-main"><h2>${message}</h2></div>`;
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-// Gallery: uses real images when they exist, otherwise coloured placeholders
+function showMessage(title, text, actionHtml = "") {
+  backLink.innerHTML = "";
+  layout.innerHTML = `
+    <div class="empty-state">
+      <h3>${title}</h3>
+      <p>${text}</p>
+      ${actionHtml}
+    </div>`;
+}
+
+// Gallery: real images when they exist, otherwise coloured placeholders
 function renderGallery(place) {
-  const images =
-    place.images && place.images.length ? place.images.slice(0, 3) : [];
+  const images = Array.isArray(place.images) ? place.images.slice(0, 3) : [];
 
   const tiles = [0, 1, 2].map((index) => {
     const image = images[index];
-    const isMain = index === 0;
-    const classes = ["gallery-tile", isMain ? "gallery-main" : "gallery-thumb"];
+    const sizeClass = index === 0 ? "gallery-main" : "gallery-thumb";
 
     if (image) {
-      return `<div class="${classes.join(" ")}" style="background-image:url('${image}')"></div>`;
+      return `<div class="gallery-tile ${sizeClass}" style="background-image:url('${escapeHtml(image)}')"></div>`;
     }
     const colour = placeholderColours[index] || "";
-    return `<div class="${classes.join(" ")} card-img ${colour}"></div>`;
+    return `<div class="gallery-tile ${sizeClass} card-img ${colour}"></div>`;
   });
 
   return `<div class="gallery">${tiles.join("")}</div>`;
 }
 
 // Nearby attractions: link to the detail page if the place is in the data,
-// otherwise open a Google search for it in a new tab
+// otherwise open a Google search for it
 function renderAttractions(place, allPlaces) {
-  return place.nearbyAttractions
+  const attractions = Array.isArray(place.nearbyAttractions)
+    ? place.nearbyAttractions
+    : [];
+
+  if (attractions.length === 0) {
+    return "<p>No nearby attractions listed yet.</p>";
+  }
+
+  return attractions
     .map((name) => {
       const match = allPlaces.find((p) => p.name === name);
       if (match) {
-        return `<a class="chip" href="detail.html?id=${match.id}">${name}</a>`;
+        return `<a class="chip" href="detail.html?id=${match.id}">${escapeHtml(name)}</a>`;
       }
       const query = encodeURIComponent(name + " " + place.city);
-      return `<a class="chip" href="https://www.google.com/search?q=${query}" target="_blank" rel="noopener">${name}</a>`;
+      return `<a class="chip" href="https://www.google.com/search?q=${query}" target="_blank" rel="noopener">${escapeHtml(name)}</a>`;
     })
     .join("");
 }
@@ -52,14 +70,21 @@ function renderAttractions(place, allPlaces) {
 function renderPlace(place, allPlaces) {
   document.title = place.name + " – TravelBharat";
 
-  backLink.innerHTML = `<a href="state.html?state=${encodeURIComponent(place.state)}">← Back to ${place.state}</a>`;
+  backLink.innerHTML = `<a href="state.html?state=${encodeURIComponent(place.state)}">← Back to ${escapeHtml(place.state)}</a>`;
+
+  // Fall back to clear text when a field is missing
+  const entryFee = place.entryFee || "Not available";
+  const timings = place.timings || "Not available";
+  const mapButton = place.mapLink
+    ? `<a class="btn map-btn" href="${escapeHtml(place.mapLink)}" target="_blank" rel="noopener">View on Google Maps</a>`
+    : "";
 
   layout.innerHTML = `
     <div class="detail-main">
       ${renderGallery(place)}
-      <div class="tag">${place.category} · ${place.city}, ${place.state}</div>
-      <h2 class="detail-title">${place.name}</h2>
-      <p class="detail-description">${place.description}</p>
+      <div class="tag">${escapeHtml(place.category)} · ${escapeHtml(place.city)}, ${escapeHtml(place.state)}</div>
+      <h2 class="detail-title">${escapeHtml(place.name)}</h2>
+      <p class="detail-description">${escapeHtml(place.description || "")}</p>
 
       <h3>Nearby attractions</h3>
       <div class="filters">
@@ -70,21 +95,32 @@ function renderPlace(place, allPlaces) {
     <aside class="detail-info">
       <dl>
         <dt>Best time to visit</dt>
-        <dd>${place.bestTimeToVisit}</dd>
+        <dd>${escapeHtml(place.bestTimeToVisit || "Not available")}</dd>
 
         <dt>Entry fees</dt>
-        <dd>${place.entryFee}</dd>
+        <dd>${escapeHtml(entryFee)}</dd>
 
         <dt>Timings</dt>
-        <dd>${place.timings}</dd>
+        <dd>${escapeHtml(timings)}</dd>
       </dl>
-      <a class="btn map-btn" href="${place.mapLink}" target="_blank" rel="noopener">View on Google Maps</a>
+      ${mapButton}
     </aside>
   `;
 }
 
+// Retry button
+layout.addEventListener("click", (event) => {
+  if (event.target.closest('[data-action="retry"]')) {
+    location.reload();
+  }
+});
+
 if (!placeId) {
-  renderNotFound("No destination selected");
+  showMessage(
+    "No destination selected",
+    "Go back to the home page and choose a destination.",
+    '<a class="btn" href="index.html">Back to home</a>',
+  );
 } else {
   fetch("data/places.json")
     .then((response) => {
@@ -96,15 +132,25 @@ if (!placeId) {
       return response.json();
     })
     .then((data) => {
-      const place = data.places.find((p) => p.id === placeId);
+      const places = Array.isArray(data.places) ? data.places : [];
+      const place = places.find((p) => p.id === placeId);
+
       if (place) {
-        renderPlace(place, data.places);
+        renderPlace(place, places);
       } else {
-        renderNotFound("This destination could not be found");
+        showMessage(
+          "This destination could not be found",
+          "It may have been removed, or the link may be wrong.",
+          '<a class="btn" href="index.html">Back to home</a>',
+        );
       }
     })
     .catch((error) => {
       console.error(error);
-      renderNotFound("Destination could not be loaded");
+      showMessage(
+        "Destination could not be loaded",
+        "Check your connection and try again.",
+        '<button class="btn" data-action="retry">Try again</button>',
+      );
     });
 }

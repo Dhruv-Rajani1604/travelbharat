@@ -1,4 +1,4 @@
-// TravelBharat – state listing page with search and category filter
+// TravelBharat – state listing page with search, category filter, and messages
 
 const stateTitle = document.getElementById("state-title");
 const stateCount = document.getElementById("state-count");
@@ -8,12 +8,29 @@ const stateGrid = document.getElementById("state-grid");
 const cardColours = ["", "green", "blue", "gold"];
 
 const params = new URLSearchParams(window.location.search);
-const stateName = params.get("state");
+const stateName = (params.get("state") || "").trim();
 
 let statePlaces = [];
 let activeCategory = "All";
 
-// Returns true if the place matches the search text
+// Stops user-typed text from being read as HTML
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showMessage(title, text, actionHtml = "") {
+  stateGrid.innerHTML = `
+    <div class="empty-state">
+      <h3>${title}</h3>
+      <p>${text}</p>
+      ${actionHtml}
+    </div>`;
+}
+
 function matchesSearch(place, query) {
   if (!query) return true;
   const text = [
@@ -43,7 +60,8 @@ function renderFilters() {
 }
 
 function renderPlaces() {
-  const query = searchInput.value.trim().toLowerCase();
+  const rawQuery = searchInput.value.trim();
+  const query = rawQuery.toLowerCase();
 
   const visible = statePlaces.filter((place) => {
     const inCategory =
@@ -55,7 +73,19 @@ function renderPlaces() {
     visible.length + (visible.length === 1 ? " place" : " places");
 
   if (visible.length === 0) {
-    stateGrid.innerHTML = "<p>No places match your search.</p>";
+    if (query) {
+      showMessage(
+        'No matches for "' + escapeHtml(rawQuery) + '"',
+        "Try a different name, city, or category.",
+        '<button class="btn" data-action="clear-search">Clear search</button>',
+      );
+    } else {
+      showMessage(
+        "No places in this category",
+        "Choose another category to see more places.",
+        '<button class="btn" data-action="show-all">Show all places</button>',
+      );
+    }
     return;
   }
 
@@ -88,10 +118,35 @@ filterBar.addEventListener("click", (event) => {
   renderPlaces();
 });
 
+// Buttons inside the messages
+stateGrid.addEventListener("click", (event) => {
+  const action = event.target.closest("[data-action]");
+  if (!action) return;
+
+  if (action.dataset.action === "clear-search") {
+    searchInput.value = "";
+  }
+  if (action.dataset.action === "show-all") {
+    activeCategory = "All";
+    renderFilters();
+  }
+  if (action.dataset.action === "retry") {
+    location.reload();
+    return;
+  }
+  renderPlaces();
+});
+
 if (!stateName) {
   stateTitle.textContent = "No state selected";
-  stateCount.textContent = "Go back to the home page and choose a state.";
+  stateCount.textContent = "";
   searchInput.disabled = true;
+  filterBar.innerHTML = "";
+  showMessage(
+    "Choose a state",
+    "Go back to the home page and pick a state to see its destinations.",
+    '<a class="btn" href="index.html#states">Browse states</a>',
+  );
 } else {
   fetch("data/places.json")
     .then((response) => {
@@ -103,7 +158,9 @@ if (!stateName) {
       return response.json();
     })
     .then((data) => {
-      statePlaces = data.places.filter(
+      const places = Array.isArray(data.places) ? data.places : [];
+
+      statePlaces = places.filter(
         (place) => place.state.toLowerCase() === stateName.toLowerCase(),
       );
 
@@ -112,8 +169,14 @@ if (!stateName) {
       if (statePlaces.length === 0) {
         stateCount.textContent = "";
         searchInput.disabled = true;
-        stateGrid.innerHTML =
-          "<p>No places have been added for this state yet.</p>";
+        filterBar.innerHTML = "";
+        showMessage(
+          "No places added yet",
+          "We have not added destinations for " +
+            escapeHtml(stateName) +
+            " yet.",
+          '<a class="btn" href="index.html#states">Browse other states</a>',
+        );
         return;
       }
 
@@ -124,5 +187,12 @@ if (!stateName) {
       console.error(error);
       stateTitle.textContent = "Destinations could not be loaded";
       stateCount.textContent = "";
+      searchInput.disabled = true;
+      filterBar.innerHTML = "";
+      showMessage(
+        "Something went wrong",
+        "Check your connection and try again.",
+        '<button class="btn" data-action="retry">Try again</button>',
+      );
     });
 }

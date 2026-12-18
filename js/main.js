@@ -3,6 +3,15 @@
 const featuredGrid = document.getElementById("featured-grid");
 const cardColours = ["", "green", "blue", "gold"];
 
+function showMessage(container, title, text, actionHtml = "") {
+  container.innerHTML = `
+    <div class="empty-state">
+      <h3>${title}</h3>
+      <p>${text}</p>
+      ${actionHtml}
+    </div>`;
+}
+
 function renderFeatured(places) {
   featuredGrid.innerHTML = places
     .map(
@@ -20,6 +29,13 @@ function renderFeatured(places) {
     .join("");
 }
 
+// Retry button: reloads the page to try the request again
+featuredGrid.addEventListener("click", (event) => {
+  if (event.target.closest('[data-action="retry"]')) {
+    location.reload();
+  }
+});
+
 fetch("data/places.json")
   .then((response) => {
     if (!response.ok) {
@@ -30,10 +46,25 @@ fetch("data/places.json")
     return response.json();
   })
   .then((data) => {
-    renderFeatured(data.places.slice(0, 4));
+    const places = Array.isArray(data.places) ? data.places : [];
+
+    if (places.length === 0) {
+      showMessage(
+        featuredGrid,
+        "No destinations yet",
+        "Places will appear here once they are added.",
+      );
+      return;
+    }
+
+    renderFeatured(places.slice(0, 4));
   })
   .catch((error) => {
     console.error(error);
-    featuredGrid.innerHTML =
-      "<p>Destinations could not be loaded. Please try again later.</p>";
+    showMessage(
+      featuredGrid,
+      "Destinations could not be loaded",
+      "Check your connection and try again.",
+      '<button class="btn" data-action="retry">Try again</button>',
+    );
   });

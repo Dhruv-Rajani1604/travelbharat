@@ -478,3 +478,38 @@ a.chip:hover {
     height: 100px;
   }
 }
+
+/* Buttons used as actions */
+button.btn {
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Empty states and error messages */
+.empty-state {
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+.empty-state .btn {
+  display: inline-block;
+  width: auto;
+}
