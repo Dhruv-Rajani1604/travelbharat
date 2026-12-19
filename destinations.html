@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Destinations – TravelBharat</title>
+    <meta
+      name="description"
+      content="Browse every tourist destination on TravelBharat, across all states."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo">Travel<span>Bharat</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#states">States</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section white">
+        <h2>All destinations</h2>
+        <p class="sub" id="dest-count"></p>
+
+        <div class="dest-controls">
+          <input
+            type="search"
+            id="dest-search"
+            placeholder="Search by name, city, or category"
+            aria-label="Search destinations"
+          />
+          <select id="dest-state" aria-label="Filter by state">
+            <option value="All">All states</option>
+          </select>
+        </div>
+
+        <div class="card-grid" id="dest-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© TravelBharat · Informational platform</p>
+    </footer>
+
+    <script src="js/destinations.js"></script>
+  </body>
+</html>
