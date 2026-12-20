@@ -11,7 +11,7 @@
       "entryFee": "Ticket required, closed on Mondays",
       "timings": "9:30 AM to 4:30 PM",
       "mapLink": "https://maps.google.com/?q=Red+Fort+Delhi",
-      "images": [],
+      "images": ["images/red-fort.jpg", "images/red-fort-2.jpg", "images/red-fort-3.jpg"],
       "nearbyAttractions": ["Jama Masjid", "Chandni Chowk"]
     },
     {
@@ -25,7 +25,7 @@
       "entryFee": "Free to view; shikara rides are paid",
       "timings": "Open all day",
       "mapLink": "https://maps.google.com/?q=Dal+Lake+Srinagar",
-      "images": [],
+      "images": ["images/dal-lake.jpg"],
       "nearbyAttractions": ["Shalimar Bagh", "Nishat Bagh"]
     },
     {
@@ -39,7 +39,7 @@
       "entryFee": "Permit required from the district office",
       "timings": "Opens in the morning, weather dependent",
       "mapLink": "https://maps.google.com/?q=Rohtang+Pass",
-      "images": [],
+      "images": ["images/rohtang-pass.jpg"],
       "nearbyAttractions": ["Solang Valley", "Manali Mall Road"]
     },
     {
@@ -53,7 +53,7 @@
       "entryFee": "Free",
       "timings": "Open all day; check on arrival",
       "mapLink": "https://maps.google.com/?q=Golden+Temple+Amritsar",
-      "images": [],
+      "images": ["images/golden-temple.jpg"],
       "nearbyAttractions": ["Jallianwala Bagh", "Wagah Border"]
     },
     {
@@ -67,7 +67,7 @@
       "entryFee": "Ticket required at the site",
       "timings": "8 AM to 6 PM",
       "mapLink": "https://maps.google.com/?q=Rani+ki+Vav+Patan",
-      "images": [],
+      "images": ["images/rani-ki-vav.jpg"],
       "nearbyAttractions": ["Sahastralinga Talav", "Patan Patola Weavers"]
     },
     {
@@ -81,7 +81,7 @@
       "entryFee": "Free darshan",
       "timings": "6:30 AM to 1 PM and 5 PM to 9:30 PM",
       "mapLink": "https://maps.google.com/?q=Dwarkadhish+Temple+Dwarka",
-      "images": [],
+      "images": ["images/dwarkadhish-temple.jpg"],
       "nearbyAttractions": ["Beyt Dwarka", "Nageshwar Temple"]
     },
     {
@@ -95,7 +95,7 @@
       "entryFee": "Safari permits, fees vary by zone",
       "timings": "Safari slots in the morning and afternoon",
       "mapLink": "https://maps.google.com/?q=Gir+National+Park",
-      "images": [],
+      "images": ["images/gir-national-park.jpg"],
       "nearbyAttractions": ["Somnath Temple", "Junagadh Fort"]
     },
     {
@@ -109,7 +109,7 @@
       "entryFee": "Nominal entry fee",
       "timings": "9 AM to 4:30 PM",
       "mapLink": "https://maps.google.com/?q=Hawa+Mahal+Jaipur",
-      "images": [],
+      "images": ["images/hawa-mahal.jpg"],
       "nearbyAttractions": ["City Palace", "Jantar Mantar"]
     },
     {
@@ -123,7 +123,7 @@
       "entryFee": "Ticket required at the gate",
       "timings": "9 AM to 5 PM",
       "mapLink": "https://maps.google.com/?q=Mehrangarh+Fort+Jodhpur",
-      "images": [],
+      "images": ["images/mehrangarh-fort.jpg"],
       "nearbyAttractions": ["Jaswant Thada", "Umaid Bhawan Palace"]
     },
     {
@@ -137,7 +137,7 @@
       "entryFee": "Safari permits required, book in advance",
       "timings": "Safari slots in the morning and afternoon",
       "mapLink": "https://maps.google.com/?q=Ranthambore+National+Park",
-      "images": [],
+      "images": ["images/ranthambore-national-park.jpg"],
       "nearbyAttractions": ["Ranthambore Fort", "Trinetra Ganesh Temple"]
     },
     {
@@ -151,7 +151,7 @@
       "entryFee": "Free to walk; factory tours have a small fee",
       "timings": "Open all day",
       "mapLink": "https://maps.google.com/?q=Munnar+Tea+Gardens",
-      "images": [],
+      "images": ["images/munnar-tea-gardens.jpg"],
       "nearbyAttractions": ["Eravikulam National Park", "Mattupetty Dam"]
     },
     {
@@ -165,7 +165,7 @@
       "entryFee": "Houseboat rates vary by season",
       "timings": "Open all day",
       "mapLink": "https://maps.google.com/?q=Alleppey+Backwaters",
-      "images": [],
+      "images": ["images/alleppey-backwaters.jpg"],
       "nearbyAttractions": ["Marari Beach", "Kuttanad"]
     },
     {
@@ -179,7 +179,7 @@
       "entryFee": "Free to walk the streets",
       "timings": "Open all day",
       "mapLink": "https://maps.google.com/?q=Fort+Kochi",
-      "images": [],
+      "images": ["images/fort-kochi.jpg"],
       "nearbyAttractions": ["Mattancherry Palace", "Chinese Fishing Nets"]
     }
   ]

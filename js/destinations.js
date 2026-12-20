@@ -1,20 +1,11 @@
-// TravelBharat – all destinations page with search and state filter
+// TravelBharat – all destinations page: search and state filter
 
 const destSearch = document.getElementById("dest-search");
 const destState = document.getElementById("dest-state");
 const destGrid = document.getElementById("dest-grid");
 const destCount = document.getElementById("dest-count");
-const cardColours = ["", "green", "blue", "gold"];
 
 let allPlaces = [];
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function showMessage(title, text, actionHtml = "") {
   destGrid.innerHTML = `
@@ -50,22 +41,17 @@ function renderPlaces() {
   }
 
   destGrid.innerHTML = visible
-    .map(
-      (place, index) => `
-    <a class="card" href="detail.html?id=${encodeURIComponent(place.id)}">
-      <div class="card-img ${cardColours[index % cardColours.length]}"></div>
-      <div class="card-body">
-        <div class="tag">${escapeHtml(place.category)} · ${escapeHtml(place.state)}</div>
-        <h3>${escapeHtml(place.name)}</h3>
-        <p>${escapeHtml(place.city)} · Best time: ${escapeHtml(place.bestTimeToVisit)}</p>
-      </div>
-    </a>
-  `,
+    .map((place, index) =>
+      placeCard(
+        place,
+        index,
+        `${place.category} · ${place.state}`,
+        `${place.city} · Best time: ${place.bestTimeToVisit}`,
+      ),
     )
     .join("");
 }
 
-// Fill the state dropdown with each state that has places, in alphabetical order
 function fillStateOptions(places) {
   const states = [...new Set(places.map((place) => place.state))].sort();
   destState.innerHTML =
@@ -78,8 +64,16 @@ function fillStateOptions(places) {
 destSearch.addEventListener("input", renderPlaces);
 destState.addEventListener("change", renderPlaces);
 
+// One click handler for the Reset and Try again buttons
 destGrid.addEventListener("click", (event) => {
-  if (event.target.closest('[data-action="reset"]')) {
+  const action = event.target.closest("[data-action]");
+  if (!action) return;
+
+  if (action.dataset.action === "retry") {
+    location.reload();
+    return;
+  }
+  if (action.dataset.action === "reset") {
     destSearch.value = "";
     destState.value = "All";
     renderPlaces();
@@ -118,7 +112,4 @@ fetch("data/places.json")
       "Check your connection and try again.",
       '<button class="btn" data-action="retry">Try again</button>',
     );
-    destGrid.addEventListener("click", (event) => {
-      if (event.target.closest('[data-action="retry"]')) location.reload();
-    });
   });

@@ -1,7 +1,6 @@
-// TravelBharat – main script
+// TravelBharat – home page: featured destinations
 
 const featuredGrid = document.getElementById("featured-grid");
-const cardColours = ["", "green", "blue", "gold"];
 
 function showMessage(container, title, text, actionHtml = "") {
   container.innerHTML = `
@@ -12,24 +11,6 @@ function showMessage(container, title, text, actionHtml = "") {
     </div>`;
 }
 
-function renderFeatured(places) {
-  featuredGrid.innerHTML = places
-    .map(
-      (place, index) => `
-    <a class="card" href="detail.html?id=${place.id}">
-      <div class="card-img ${cardColours[index % cardColours.length]}"></div>
-      <div class="card-body">
-        <div class="tag">${place.category} · ${place.city}</div>
-        <h3>${place.name}</h3>
-        <p>Best time: ${place.bestTimeToVisit}</p>
-      </div>
-    </a>
-  `,
-    )
-    .join("");
-}
-
-// Retry button: reloads the page to try the request again
 featuredGrid.addEventListener("click", (event) => {
   if (event.target.closest('[data-action="retry"]')) {
     location.reload();
@@ -57,7 +38,17 @@ fetch("data/places.json")
       return;
     }
 
-    renderFeatured(places.slice(0, 4));
+    featuredGrid.innerHTML = places
+      .slice(0, 4)
+      .map((place, index) =>
+        placeCard(
+          place,
+          index,
+          `${place.category} · ${place.city}`,
+          `Best time: ${place.bestTimeToVisit}`,
+        ),
+      )
+      .join("");
   })
   .catch((error) => {
     console.error(error);

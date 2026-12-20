@@ -1,26 +1,16 @@
-// TravelBharat – state listing page with search, category filter, and messages
+// TravelBharat – state listing page: search, category filter, messages
 
 const stateTitle = document.getElementById("state-title");
 const stateCount = document.getElementById("state-count");
 const searchInput = document.getElementById("search-input");
 const filterBar = document.getElementById("filters");
 const stateGrid = document.getElementById("state-grid");
-const cardColours = ["", "green", "blue", "gold"];
 
 const params = new URLSearchParams(window.location.search);
 const stateName = (params.get("state") || "").trim();
 
 let statePlaces = [];
 let activeCategory = "All";
-
-// Stops user-typed text from being read as HTML
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function showMessage(title, text, actionHtml = "") {
   stateGrid.innerHTML = `
@@ -90,25 +80,19 @@ function renderPlaces() {
   }
 
   stateGrid.innerHTML = visible
-    .map(
-      (place, index) => `
-    <a class="card" href="detail.html?id=${place.id}">
-      <div class="card-img ${cardColours[index % cardColours.length]}"></div>
-      <div class="card-body">
-        <div class="tag">${place.category} · ${place.city}</div>
-        <h3>${place.name}</h3>
-        <p>Best time: ${place.bestTimeToVisit}</p>
-      </div>
-    </a>
-  `,
+    .map((place, index) =>
+      placeCard(
+        place,
+        index,
+        `${place.category} · ${place.city}`,
+        `Best time: ${place.bestTimeToVisit}`,
+      ),
     )
     .join("");
 }
 
-// Typing in the search box updates the list straight away
 searchInput.addEventListener("input", renderPlaces);
 
-// Clicking a chip changes the active category
 filterBar.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
   if (!chip) return;
@@ -118,21 +102,20 @@ filterBar.addEventListener("click", (event) => {
   renderPlaces();
 });
 
-// Buttons inside the messages
 stateGrid.addEventListener("click", (event) => {
   const action = event.target.closest("[data-action]");
   if (!action) return;
 
+  if (action.dataset.action === "retry") {
+    location.reload();
+    return;
+  }
   if (action.dataset.action === "clear-search") {
     searchInput.value = "";
   }
   if (action.dataset.action === "show-all") {
     activeCategory = "All";
     renderFilters();
-  }
-  if (action.dataset.action === "retry") {
-    location.reload();
-    return;
   }
   renderPlaces();
 });
