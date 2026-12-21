@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhruv-rajani1604.github.io/travelbharat/sitemap.xml

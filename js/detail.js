@@ -73,6 +73,7 @@ function renderAttractions(place, allPlaces) {
 
 function renderPlace(place, allPlaces) {
   document.title = place.name + " – TravelBharat";
+  document.querySelector('meta[name="description"]').setAttribute('content', (place.description || '').slice(0, 155));
 
   backLink.innerHTML = `<a href="state.html?state=${encodeURIComponent(place.state)}">← Back to ${escapeHtml(place.state)}</a>`;
 
