@@ -22,7 +22,7 @@ function placeCard(place, index, tag, subline) {
     : `<div class="card-img ${colour}"></div>`;
 
   return `
-    <a class="card" href="detail.html?id=${encodeURIComponent(place.id)}">
+    <a class="card" href="detail.html?id=${encodeURIComponent(place.id)}" aria-label="${escapeHtml(place.name)}, ${escapeHtml(tag)}">
       ${media}
       <div class="card-body">
         <div class="tag">${escapeHtml(tag)}</div>

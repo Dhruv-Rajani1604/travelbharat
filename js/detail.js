@@ -35,14 +35,11 @@ function renderGallery(place) {
     const sizeClass = index === 0 ? "gallery-main" : "gallery-thumb";
 
     if (image) {
-      return `<div class="gallery-tile ${sizeClass}" style="background-image:url('${escapeHtml(image)}')"></div>`;
+      return `<div class="gallery-tile ${sizeClass}" role="img" aria-label="Photo of ${escapeHtml(place.name)}" style="background-image:url('${escapeHtml(image)}')"></div>`;
     }
 
     const colour = placeholderColours[index];
-    return `
-      <div class="gallery-tile gallery-empty ${sizeClass} ${colour}">
-        <span>Photo coming soon</span>
-      </div>`;
+    return `<div class="gallery-tile gallery-empty ${sizeClass} ${colour}"><span>Photo coming soon</span></div>`;
   });
 
   return `<div class="gallery">${tiles.join("")}</div>`;
@@ -73,7 +70,9 @@ function renderAttractions(place, allPlaces) {
 
 function renderPlace(place, allPlaces) {
   document.title = place.name + " – TravelBharat";
-  document.querySelector('meta[name="description"]').setAttribute('content', (place.description || '').slice(0, 155));
+  document
+    .querySelector('meta[name="description"]')
+    .setAttribute("content", (place.description || "").slice(0, 155));
 
   backLink.innerHTML = `<a href="state.html?state=${encodeURIComponent(place.state)}">← Back to ${escapeHtml(place.state)}</a>`;
 
