@@ -1,0 +1,24 @@
+{
+  "name": "travelbharat",
+  "version": "1.0.0",
+  "description": "A centralised tourism information platform that gives state-wise and city-wise details of tourist destinations across India: places, heritage sites, culture, best time to visit, entry details, and nearby attractions.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dhruv-Rajani1604/travelbharat.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Dhruv-Rajani1604/travelbharat/issues"
+  },
+  "homepage": "https://github.com/Dhruv-Rajani1604/travelbharat#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
