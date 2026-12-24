@@ -17,17 +17,16 @@ featuredGrid.addEventListener("click", (event) => {
   }
 });
 
-fetch("data/places.json")
+// Featured places come from the API, first four only
+fetch("/api/places")
   .then((response) => {
     if (!response.ok) {
-      throw new Error(
-        "Could not load places.json (status " + response.status + ")",
-      );
+      throw new Error("Could not load places (status " + response.status + ")");
     }
     return response.json();
   })
   .then((data) => {
-    const places = Array.isArray(data.places) ? data.places : [];
+    const places = data.places;
 
     if (places.length === 0) {
       showMessage(
