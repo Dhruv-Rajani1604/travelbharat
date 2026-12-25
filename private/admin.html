@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin – TravelBharat</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="TravelBharat home"
+        >Travel<span>Bharat</span></a
+      >
+      <nav aria-label="Admin navigation">
+        <a href="/">View site</a>
+        <button class="btn logout-btn" id="logout-btn" type="button">
+          Log out
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="section white">
+        <h2>Admin dashboard</h2>
+        <p class="sub">
+          You are logged in. Destination management is added on Day 25.
+        </p>
+
+        <div class="empty-state">
+          <h3>Coming next</h3>
+          <p>Add, edit, and delete destinations from this page.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© TravelBharat · Admin area</p>
+    </footer>
+
+    <script>
+      document
+        .getElementById("logout-btn")
+        .addEventListener("click", async () => {
+          await fetch("/api/logout", { method: "POST" });
+          window.location.href = "/login.html";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin log in – TravelBharat</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="TravelBharat home"
+        >Travel<span>Bharat</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="section white">
+        <h2>Admin log in</h2>
+        <p class="sub">For site administrators only.</p>
+
+        <form class="login-form" id="login-form" novalidate>
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <p
+            class="form-error"
+            id="login-error"
+            role="alert"
+            aria-live="assertive"
+          ></p>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© TravelBharat · Informational platform</p>
+    </footer>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const errorBox = document.getElementById("login-error");
+      const params = new URLSearchParams(window.location.search);
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errorBox.textContent = "";
+
+        const username = form.username.value.trim();
+        const password = form.password.value;
+
+        if (!username || !password) {
+          errorBox.textContent = "Enter both username and password.";
+          return;
+        }
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            errorBox.textContent = data.error || "Log in failed. Try again.";
+            return;
+          }
+
+          // Only send the user to a path on this site
+          const next = params.get("next") || "/admin";
+          const safeNext =
+            next.startsWith("/") && !next.startsWith("//") ? next : "/admin";
+          window.location.href = safeNext;
+        } catch (error) {
+          console.error(error);
+          errorBox.textContent =
+            "Could not reach the server. Check that npm start is running.";
+        }
+      });
+    </script>
+  </body>
+</html>
