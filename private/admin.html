@@ -23,15 +23,76 @@
 
     <main id="main-content">
       <section class="section white">
-        <h2>Admin dashboard</h2>
-        <p class="sub">
-          You are logged in. Destination management is added on Day 25.
-        </p>
+        <h2>Manage destinations</h2>
+        <p class="sub" id="admin-status" role="status"></p>
 
-        <div class="empty-state">
-          <h3>Coming next</h3>
-          <p>Add, edit, and delete destinations from this page.</p>
-        </div>
+        <h3 id="form-title">Add a new destination</h3>
+        <form class="admin-form" id="place-form" novalidate>
+          <div class="form-grid">
+            <label>Name *<input name="name" required maxlength="120" /></label>
+            <label>State *<input name="state" required maxlength="80" /></label>
+            <label>City *<input name="city" required maxlength="80" /></label>
+            <label
+              >Category *
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Heritage</option>
+                <option>Nature</option>
+                <option>Adventure</option>
+                <option>Religious</option>
+                <option>Spiritual</option>
+                <option>Wildlife</option>
+              </select>
+            </label>
+            <label
+              >Best time to visit *<input
+                name="bestTimeToVisit"
+                required
+                maxlength="120"
+            /></label>
+            <label>Entry fees<input name="entryFee" maxlength="200" /></label>
+            <label>Timings<input name="timings" maxlength="200" /></label>
+            <label
+              >Map link (https://)<input name="mapLink" maxlength="300"
+            /></label>
+          </div>
+
+          <label
+            >Description *<textarea
+              name="description"
+              rows="4"
+              required
+              maxlength="600"
+            ></textarea>
+          </label>
+          <label
+            >Photo paths, one per line (up to 3, e.g. images/red-fort.jpg)
+            <textarea name="images" rows="3"></textarea>
+          </label>
+          <label
+            >Nearby attractions, one per line (up to 10)
+            <textarea name="nearbyAttractions" rows="3"></textarea>
+          </label>
+
+          <p
+            class="form-error"
+            id="form-message"
+            role="alert"
+            aria-live="assertive"
+          ></p>
+
+          <div class="form-actions">
+            <button class="btn" type="submit" id="save-btn">
+              Add destination
+            </button>
+            <button class="btn secondary" type="button" id="cancel-edit" hidden>
+              Cancel edit
+            </button>
+          </div>
+        </form>
+
+        <h3>All destinations</h3>
+        <div id="place-list"></div>
       </section>
     </main>
 
@@ -40,12 +101,208 @@
     </footer>
 
     <script>
+      const form = document.getElementById("place-form");
+      const formTitle = document.getElementById("form-title");
+      const formMessage = document.getElementById("form-message");
+      const saveBtn = document.getElementById("save-btn");
+      const cancelBtn = document.getElementById("cancel-edit");
+      const listEl = document.getElementById("place-list");
+      const statusEl = document.getElementById("admin-status");
+
+      let places = [];
+      let editingId = null;
+
+      function esc(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Sends a request to the API. If the session has expired, go to the login page.
+      async function api(url, options = {}) {
+        const response = await fetch(url, {
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        if (response.status === 401) {
+          window.location.href = "/login.html";
+          throw new Error("Please log in again");
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(
+            data.error || "Request failed (status " + response.status + ")",
+          );
+        }
+        return data;
+      }
+
+      function renderList() {
+        if (places.length === 0) {
+          listEl.innerHTML = "<p>No destinations yet. Add one above.</p>";
+          return;
+        }
+
+        listEl.innerHTML = places
+          .map(
+            (p) => `
+        <div class="admin-row">
+          <div>
+            <strong>${esc(p.name)}</strong><br>
+            <span class="muted">${esc(p.state)} · ${esc(p.city)} · ${esc(p.category)}</span>
+          </div>
+          <div class="admin-actions">
+            <button class="btn small" type="button" data-edit="${esc(p.id)}">Edit</button>
+            <button class="btn small danger" type="button" data-delete="${esc(p.id)}">Delete</button>
+          </div>
+        </div>`,
+          )
+          .join("");
+      }
+
+      async function loadPlaces() {
+        const data = await api("/api/places");
+        places = data.places;
+        renderList();
+      }
+
+      function setMessage(text, isError) {
+        formMessage.textContent = text;
+        formMessage.style.color = isError ? "#9b1c1c" : "#0f6b06";
+      }
+
+      function resetForm() {
+        form.reset();
+        editingId = null;
+        formTitle.textContent = "Add a new destination";
+        saveBtn.textContent = "Add destination";
+        cancelBtn.hidden = true;
+        setMessage("", false);
+      }
+
+      function fillForm(place) {
+        form.elements.name.value = place.name;
+        form.elements.state.value = place.state;
+        form.elements.city.value = place.city;
+        form.elements.category.value = place.category;
+        form.elements.bestTimeToVisit.value = place.bestTimeToVisit;
+        form.elements.entryFee.value = place.entryFee || "";
+        form.elements.timings.value = place.timings || "";
+        form.elements.mapLink.value = place.mapLink || "";
+        form.elements.description.value = place.description;
+        form.elements.images.value = (place.images || []).join("\n");
+        form.elements.nearbyAttractions.value = (
+          place.nearbyAttractions || []
+        ).join("\n");
+
+        editingId = place.id;
+        formTitle.textContent = "Edit: " + place.name;
+        saveBtn.textContent = "Save changes";
+        cancelBtn.hidden = false;
+        setMessage("", false);
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+        form.elements.name.focus();
+      }
+
+      function linesOf(value) {
+        return value
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+      }
+
+      function readForm() {
+        return {
+          name: form.elements.name.value,
+          state: form.elements.state.value,
+          city: form.elements.city.value,
+          category: form.elements.category.value,
+          bestTimeToVisit: form.elements.bestTimeToVisit.value,
+          entryFee: form.elements.entryFee.value,
+          timings: form.elements.timings.value,
+          mapLink: form.elements.mapLink.value,
+          description: form.elements.description.value,
+          images: linesOf(form.elements.images.value),
+          nearbyAttractions: linesOf(form.elements.nearbyAttractions.value),
+        };
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        setMessage("", false);
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        saveBtn.disabled = true;
+        try {
+          if (editingId) {
+            await api("/api/admin/places/" + encodeURIComponent(editingId), {
+              method: "PUT",
+              body: JSON.stringify(readForm()),
+            });
+            statusEl.textContent = "Destination updated.";
+          } else {
+            await api("/api/admin/places", {
+              method: "POST",
+              body: JSON.stringify(readForm()),
+            });
+            statusEl.textContent = "Destination added.";
+          }
+          resetForm();
+          await loadPlaces();
+        } catch (error) {
+          setMessage(error.message, true);
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      cancelBtn.addEventListener("click", resetForm);
+
+      listEl.addEventListener("click", async (event) => {
+        const editId = event.target.closest("[data-edit]")?.dataset.edit;
+        const deleteId = event.target.closest("[data-delete]")?.dataset.delete;
+
+        if (editId) {
+          const place = places.find((p) => p.id === editId);
+          if (place) fillForm(place);
+          return;
+        }
+
+        if (deleteId) {
+          const place = places.find((p) => p.id === deleteId);
+          const name = place ? place.name : deleteId;
+          if (!window.confirm(`Delete "${name}"? This cannot be undone.`))
+            return;
+
+          try {
+            await api("/api/admin/places/" + encodeURIComponent(deleteId), {
+              method: "DELETE",
+            });
+            statusEl.textContent = "Destination deleted.";
+            if (editingId === deleteId) resetForm();
+            await loadPlaces();
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        }
+      });
+
       document
         .getElementById("logout-btn")
         .addEventListener("click", async () => {
           await fetch("/api/logout", { method: "POST" });
           window.location.href = "/login.html";
         });
+
+      loadPlaces().catch((error) => {
+        statusEl.textContent = error.message;
+      });
     </script>
   </body>
 </html>
